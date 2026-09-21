@@ -1,0 +1,15 @@
+{
+	"name": "adf-group3-etl-project",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true
+		}
+	},
+	"location": "northeurope",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "e52596fe-1808-4ca8-be37-41e304b25483",
+		"tenantId": "e9885073-5c41-4cad-84b0-174903b19bec"
+	}
+}
