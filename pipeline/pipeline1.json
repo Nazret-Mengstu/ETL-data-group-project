@@ -103,6 +103,39 @@
 						"type": "DatasetReference"
 					}
 				]
+			},
+			{
+				"name": "Bronze Notebook",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "Load electricity production",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "Load electricity consumption",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/nazret.mengstu@skillio365.onmicrosoft.com/ETL-data-group-project/Databricks/Bronze/el_bronze"
+				},
+				"linkedServiceName": {
+					"referenceName": "Databricks1_group3",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"annotations": []
