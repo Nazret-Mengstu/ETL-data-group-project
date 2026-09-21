@@ -7,13 +7,13 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "adf-group3-etl-project"
 		},
+		"Databricks1_group3_accessToken": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accessToken' of 'Databricks1_group3'"
+		},
 		"ADLS_group3_accountKey": {
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'ADLS_group3'"
-		},
-		"Databricks_group3_accessToken": {
-			"type": "secureString",
-			"metadata": "Secure string for 'accessToken' of 'Databricks_group3'"
 		},
 		"ADLS_group3_properties_typeProperties_url": {
 			"type": "string",
@@ -46,11 +46,11 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
+					"Databricks1_group3_accessToken": {
+						"value": "[parameters('Databricks1_group3_accessToken')]"
+					},
 					"ADLS_group3_accountKey": {
 						"value": "[parameters('ADLS_group3_accountKey')]"
-					},
-					"Databricks_group3_accessToken": {
-						"value": "[parameters('Databricks_group3_accessToken')]"
 					},
 					"ADLS_group3_properties_typeProperties_url": {
 						"value": "[parameters('ADLS_group3_properties_typeProperties_url')]"

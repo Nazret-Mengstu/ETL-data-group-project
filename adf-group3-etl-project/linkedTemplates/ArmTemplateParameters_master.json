@@ -5,10 +5,10 @@
 		"factoryName": {
 			"value": "adf-group3-etl-project"
 		},
-		"ADLS_group3_accountKey": {
+		"Databricks1_group3_accessToken": {
 			"value": ""
 		},
-		"Databricks_group3_accessToken": {
+		"ADLS_group3_accountKey": {
 			"value": ""
 		},
 		"ADLS_group3_properties_typeProperties_url": {
