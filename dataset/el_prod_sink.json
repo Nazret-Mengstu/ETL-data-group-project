@@ -1,0 +1,20 @@
+{
+	"name": "el_prod_sink",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ADLS_group3",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "elprod.json",
+				"folderPath": "el",
+				"fileSystem": "landing"
+			}
+		},
+		"schema": {}
+	}
+}
