@@ -54,10 +54,8 @@
 				]
 			},
 			{
-				"name": "Load",
+				"name": "Load electricity consumption",
 				"type": "Copy",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -68,8 +66,43 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
+					"source": {
+						"type": "JsonSource",
+						"storeSettings": {
+							"type": "HttpReadSettings",
+							"requestMethod": "GET",
+							"additionalHeaders": "Content-Type: application/json",
+							"requestBody": "{\n  \"query\": [\n    {\n      \"code\": \"region\",\n      \"selection\": {\n        \"filter\": \"all\",\n        \"values\": [\n          \"*\"\n        ]\n      }\n    },\n    {\n      \"code\": \"förbrukarkategori\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"slutanv. transporter\", \"totalt\"\n        ]\n      }\n    },\n    {\n      \"code\": \"bränsletyp\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"el\"\n        ]\n      }\n    },\n    {\n      \"code\": \"år\",\n      \"selection\": {\n        \"filter\": \"all\",\n        \"values\": [\n          \"*\"\n        ]\n      }\n    }\n  ],\n  \"response\": {\n    \"format\": \"json\"\n  }\n}",
+							"requestTimeout": ""
+						},
+						"formatSettings": {
+							"type": "JsonReadSettings"
+						}
+					},
+					"sink": {
+						"type": "JsonSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings",
+							"copyBehavior": "FlattenHierarchy"
+						},
+						"formatSettings": {
+							"type": "JsonWriteSettings"
+						}
+					},
 					"enableStaging": false
-				}
+				},
+				"inputs": [
+					{
+						"referenceName": "SCB_el_consum_source",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "el_consum_sink",
+						"type": "DatasetReference"
+					}
+				]
 			}
 		],
 		"annotations": []
