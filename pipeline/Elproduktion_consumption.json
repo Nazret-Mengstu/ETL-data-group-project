@@ -113,8 +113,6 @@
 			{
 				"name": "Bronze Elprod Notebook",
 				"type": "DatabricksNotebook",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Load electricity production",
@@ -135,7 +133,7 @@
 					"notebookPath": "/Users/nazret.mengstu@skillio365.onmicrosoft.com/ETL-data-group-project/Databricks/Bronze/elprod_bronze"
 				},
 				"linkedServiceName": {
-					"referenceName": "Databricks1_group3",
+					"referenceName": "Group3_datatrio_dbx",
 					"type": "LinkedServiceReference"
 				}
 			},
@@ -162,7 +160,7 @@
 					"notebookPath": "/Users/nazret.mengstu@skillio365.onmicrosoft.com/ETL-data-group-project/Databricks/Bronze/elconsum_bronze"
 				},
 				"linkedServiceName": {
-					"referenceName": "Databricks1_group3",
+					"referenceName": "Group3_datatrio_dbx",
 					"type": "LinkedServiceReference"
 				}
 			}
