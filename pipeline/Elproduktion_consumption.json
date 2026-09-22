@@ -16,38 +16,38 @@
 				"userProperties": [],
 				"typeProperties": {
 					"source": {
-						"type": "JsonSource",
+						"type": "BinarySource",
 						"storeSettings": {
 							"type": "HttpReadSettings",
 							"requestMethod": "GET",
-							"requestBody": "{\n  \"query\": [\n    {\n      \"code\": \"Produktionssatt\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"Totalt\"\n        ]\n      }\n    },\n    {\n      \"code\": \"Bransle\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"17\"\n        ]\n      }\n    }\n  ],\n  \"response\": {\n    \"format\": \"json\"\n  }\n}",
 							"requestTimeout": ""
 						},
 						"formatSettings": {
-							"type": "JsonReadSettings"
+							"type": "BinaryReadSettings",
+							"compressionProperties": {
+								"type": "ZipDeflateReadSettings",
+								"preserveZipFileNameAsFolder": false
+							}
 						}
 					},
 					"sink": {
-						"type": "JsonSink",
+						"type": "BinarySink",
 						"storeSettings": {
 							"type": "AzureBlobFSWriteSettings",
 							"copyBehavior": "FlattenHierarchy"
-						},
-						"formatSettings": {
-							"type": "JsonWriteSettings"
 						}
 					},
 					"enableStaging": false
 				},
 				"inputs": [
 					{
-						"referenceName": "SCB_el_prod_source",
+						"referenceName": "scb_elprod_source",
 						"type": "DatasetReference"
 					}
 				],
 				"outputs": [
 					{
-						"referenceName": "el_prod_sink",
+						"referenceName": "elprod_sink",
 						"type": "DatasetReference"
 					}
 				]
@@ -55,6 +55,8 @@
 			{
 				"name": "Load electricity consumption",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -65,44 +67,8 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"source": {
-						"type": "JsonSource",
-						"storeSettings": {
-							"type": "HttpReadSettings",
-							"requestMethod": "POST",
-							"requestBody": "{\n  \"query\": [\n    {\n      \"code\": \"Region\",\n      \"selection\": {\n        \"filter\": \"vs:RegionRiket99\",\n        \"values\": []\n      }\n    },\n    {\n      \"code\": \"Forbrukningskategri\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\"999\"]\n      }\n    },\n    {\n      \"code\": \"Bransle\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\"16\"]\n      }\n    },\n    {\n      \"code\": \"ContentsCode\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\"EN0203AE\"]\n      }\n    },\n    {\n      \"code\": \"Tid\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"2009\",\n          \"2010\",\n          \"2011\",\n          \"2012\",\n          \"2013\",\n          \"2014\",\n          \"2015\",\n          \"2016\",\n          \"2017\",\n          \"2018\",\n          \"2019\",\n          \"2020\",\n          \"2021\",\n          \"2022\",\n          \"2023\",\n          \"2024\"\n        ]\n      }\n    }\n  ],\n  \"response\": {\n    \"format\": \"json\"\n  }\n}",
-							"requestTimeout": ""
-						},
-						"formatSettings": {
-							"type": "JsonReadSettings"
-						}
-					},
-					"sink": {
-						"type": "DelimitedTextSink",
-						"storeSettings": {
-							"type": "AzureBlobFSWriteSettings",
-							"copyBehavior": "FlattenHierarchy"
-						},
-						"formatSettings": {
-							"type": "DelimitedTextWriteSettings",
-							"quoteAllText": true,
-							"fileExtension": ".txt"
-						}
-					},
 					"enableStaging": false
-				},
-				"inputs": [
-					{
-						"referenceName": "SCB_el_consum_source",
-						"type": "DatasetReference"
-					}
-				],
-				"outputs": [
-					{
-						"referenceName": "el_consum_sink_csv",
-						"type": "DatasetReference"
-					}
-				]
+				}
 			},
 			{
 				"name": "Bronze Notebook",
