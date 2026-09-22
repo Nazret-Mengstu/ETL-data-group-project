@@ -10,7 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "HttpServerLocation",
-				"relativeUrl": "api/pxwebapi/v2/tables?lang=en"
+				"relativeUrl": "api/pxwebapi/v2/tables?lang=sv"
 			}
 		},
 		"schema": {}
