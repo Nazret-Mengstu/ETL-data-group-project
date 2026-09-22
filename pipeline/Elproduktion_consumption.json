@@ -56,7 +56,14 @@
 			{
 				"name": "Load electricity consumption",
 				"type": "Copy",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "Bronze Elprod Notebook",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"timeout": "0.12:00:00",
 					"retry": 0,
@@ -104,7 +111,7 @@
 				]
 			},
 			{
-				"name": "Bronze Notebook",
+				"name": "Bronze Elprod Notebook",
 				"type": "DatabricksNotebook",
 				"state": "Inactive",
 				"onInactiveMarkAs": "Succeeded",
@@ -114,7 +121,28 @@
 						"dependencyConditions": [
 							"Succeeded"
 						]
-					},
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/nazret.mengstu@skillio365.onmicrosoft.com/ETL-data-group-project/Databricks/Bronze/elprod_bronze"
+				},
+				"linkedServiceName": {
+					"referenceName": "Databricks1_group3",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "Bronze Elconsum Notebook",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
 					{
 						"activity": "Load electricity consumption",
 						"dependencyConditions": [
@@ -131,7 +159,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/nazret.mengstu@skillio365.onmicrosoft.com/ETL-data-group-project/Databricks/Bronze/el_bronze"
+					"notebookPath": "/Users/nazret.mengstu@skillio365.onmicrosoft.com/ETL-data-group-project/Databricks/Bronze/elconsum_bronze"
 				},
 				"linkedServiceName": {
 					"referenceName": "Databricks1_group3",
