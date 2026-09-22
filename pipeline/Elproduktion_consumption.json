@@ -70,7 +70,7 @@
 						"storeSettings": {
 							"type": "HttpReadSettings",
 							"requestMethod": "POST",
-							"requestBody": "{\n  \"query\": [\n    {\n      \"code\": \"Forbrukningskategri\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"999\"\n        ]\n      }\n    },\n    {\n      \"code\": \"Bransle\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"16\"\n        ]\n      }\n    }\n  ],\n  \"response\": {\n    \"format\": \"csv\"\n  }\n}",
+							"requestBody": "{\n  \"query\": [\n    {\n      \"code\": \"Region\",\n      \"selection\": {\n        \"filter\": \"vs:RegionRiket99\",\n        \"values\": []\n      }\n    },\n    {\n      \"code\": \"Forbrukningskategri\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\"999\"]\n      }\n    },\n    {\n      \"code\": \"Bransle\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\"16\"]\n      }\n    },\n    {\n      \"code\": \"ContentsCode\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\"EN0203AE\"]\n      }\n    },\n    {\n      \"code\": \"Tid\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"2009\",\n          \"2010\",\n          \"2011\",\n          \"2012\",\n          \"2013\",\n          \"2014\",\n          \"2015\",\n          \"2016\",\n          \"2017\",\n          \"2018\",\n          \"2019\",\n          \"2020\",\n          \"2021\",\n          \"2022\",\n          \"2023\",\n          \"2024\"\n        ]\n      }\n    }\n  ],\n  \"response\": {\n    \"format\": \"json\"\n  }\n}",
 							"requestTimeout": ""
 						},
 						"formatSettings": {
