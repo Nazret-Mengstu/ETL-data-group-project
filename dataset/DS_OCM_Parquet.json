@@ -24,6 +24,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
+				"fileName": "stations.parquet",
 				"folderPath": {
 					"value": "@concat('openchargemap/', dataset().table, '/country=', dataset().countryCode, '/load_date=', dataset().loadDate)",
 					"type": "Expression"
