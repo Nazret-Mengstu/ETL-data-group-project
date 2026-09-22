@@ -1,6 +1,10 @@
 {
 	"name": "DS_OCM_Parquet",
 	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ADLS_group3",
+			"type": "LinkedServiceReference"
+		},
 		"parameters": {
 			"table": {
 				"type": "string",
