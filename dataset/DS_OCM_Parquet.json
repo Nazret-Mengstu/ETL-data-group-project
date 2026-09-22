@@ -1,5 +1,5 @@
 {
-	"name": "DS_OCM_Curated_Parquet",
+	"name": "DS_OCM_Parquet",
 	"properties": {
 		"parameters": {
 			"table": {
