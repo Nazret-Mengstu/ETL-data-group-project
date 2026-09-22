@@ -6,11 +6,11 @@
 			"type": "LinkedServiceReference"
 		},
 		"annotations": [],
-		"type": "Parquet",
+		"type": "Json",
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "elconsum.parquet",
+				"fileName": "elconsum.json",
 				"folderPath": "el",
 				"fileSystem": "landing"
 			},
