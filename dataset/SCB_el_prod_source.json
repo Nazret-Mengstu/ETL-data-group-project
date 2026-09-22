@@ -2,7 +2,7 @@
 	"name": "SCB_el_prod_source",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "scb",
+			"referenceName": "scb2",
 			"type": "LinkedServiceReference"
 		},
 		"annotations": [],
@@ -10,7 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "HttpServerLocation",
-				"relativeUrl": "OV0104/v2beta/api/v2/tables/EN0203AE/data"
+				"relativeUrl": "api/pxwebapi/v2/tables?lang=sv"
 			}
 		},
 		"schema": {}
