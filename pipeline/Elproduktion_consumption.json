@@ -71,7 +71,7 @@
 						"storeSettings": {
 							"type": "HttpReadSettings",
 							"requestMethod": "GET",
-							"additionalHeaders": "Accept-Encoding: zip",
+							"additionalHeaders": "Accept-Encoding: deflate",
 							"requestTimeout": ""
 						},
 						"formatSettings": {
