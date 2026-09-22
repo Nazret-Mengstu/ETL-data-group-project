@@ -1,0 +1,17 @@
+{
+	"name": "scb_elconsum_source",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "scb",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation",
+				"relativeUrl": "/Resources/PX/bulk/ssd/sv/TAB3654_sv.zip"
+			}
+		}
+	}
+}
