@@ -69,8 +69,8 @@
 						"type": "JsonSource",
 						"storeSettings": {
 							"type": "HttpReadSettings",
-							"requestMethod": "GET",
-							"requestBody": "{\n  \"query\": [\n    {\n      \"code\": \"Forbrukningskategri\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"999\"\n        ]\n      }\n    },\n    {\n      \"code\": \"Bransle\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"16\"\n        ]\n      }\n    }\n  ],\n  \"response\": {\n    \"format\": \"json\"\n  }\n}",
+							"requestMethod": "POST",
+							"requestBody": "{\n  \"query\": [\n    {\n      \"code\": \"Forbrukningskategri\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"999\"\n        ]\n      }\n    },\n    {\n      \"code\": \"Bransle\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"16\"\n        ]\n      }\n    }\n  ],\n  \"response\": {\n    \"format\": \"csv\"\n  }\n}",
 							"requestTimeout": ""
 						},
 						"formatSettings": {
@@ -78,13 +78,15 @@
 						}
 					},
 					"sink": {
-						"type": "JsonSink",
+						"type": "DelimitedTextSink",
 						"storeSettings": {
 							"type": "AzureBlobFSWriteSettings",
 							"copyBehavior": "FlattenHierarchy"
 						},
 						"formatSettings": {
-							"type": "JsonWriteSettings"
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
 						}
 					},
 					"enableStaging": false
@@ -97,7 +99,7 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "el_consum_sink",
+						"referenceName": "el_consum_sink_csv",
 						"type": "DatasetReference"
 					}
 				]

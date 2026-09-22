@@ -1,0 +1,24 @@
+{
+	"name": "el_consum_sink_csv",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ADLS_group3",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "elconsum.csv",
+				"folderPath": "el",
+				"fileSystem": "landing"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}
