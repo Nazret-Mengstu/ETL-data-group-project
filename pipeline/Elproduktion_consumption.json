@@ -20,8 +20,6 @@
 						"storeSettings": {
 							"type": "HttpReadSettings",
 							"requestMethod": "GET",
-							"additionalHeaders": "Content-Type: application/json",
-							"requestBody": "{\n  \"query\": [\n    {\n      \"code\": \"region\",\n      \"selection\": {\n        \"filter\": \"all\",\n        \"values\": [\"*\"]\n      }\n    },\n    {\n      \"code\": \"produktionssätt\",\n      \"selection\": {\n        \"filter\": \"all\",\n        \"values\": [\"totalt\"]\n      }\n    },\n    {\n      \"code\": \"bränsletyp\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\"elproduktion\"]\n      }\n    },\n    {\n      \"code\": \"år\",\n      \"selection\": {\n        \"filter\": \"all\",\n        \"values\": [\"*\"]\n      }\n    }\n  ],\n  \"response\": {\n    \"format\": \"json\"\n  }\n}",
 							"requestTimeout": ""
 						},
 						"formatSettings": {
@@ -71,8 +69,7 @@
 						"storeSettings": {
 							"type": "HttpReadSettings",
 							"requestMethod": "GET",
-							"additionalHeaders": "Content-Type: application/json",
-							"requestBody": "{\n  \"query\": [\n    {\n      \"code\": \"region\",\n      \"selection\": {\n        \"filter\": \"all\",\n        \"values\": [\n          \"*\"\n        ]\n      }\n    },\n    {\n      \"code\": \"förbrukarkategori\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"slutanv. transporter\", \"totalt\"\n        ]\n      }\n    },\n    {\n      \"code\": \"bränsletyp\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"el\"\n        ]\n      }\n    },\n    {\n      \"code\": \"år\",\n      \"selection\": {\n        \"filter\": \"all\",\n        \"values\": [\n          \"*\"\n        ]\n      }\n    }\n  ],\n  \"response\": {\n    \"format\": \"json\"\n  }\n}",
+							"requestBody": "{\n  \"query\": [\n    {\n      \"code\": \"Forbrukningskategri\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"999\"\n        ]\n      }\n    },\n    {\n      \"code\": \"Bransle\",\n      \"selection\": {\n        \"filter\": \"item\",\n        \"values\": [\n          \"16\"\n        ]\n      }\n    }\n  ],\n  \"response\": {\n    \"format\": \"json\"\n  }\n}",
 							"requestTimeout": ""
 						},
 						"formatSettings": {
@@ -107,6 +104,8 @@
 			{
 				"name": "Bronze Notebook",
 				"type": "DatabricksNotebook",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Load electricity production",
