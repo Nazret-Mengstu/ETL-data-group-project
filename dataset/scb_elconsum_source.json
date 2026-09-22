@@ -13,7 +13,7 @@
 				"relativeUrl": "/Resources/PX/bulk/ssd/sv/TAB3654_sv.zip"
 			},
 			"compression": {
-				"type": "ZipDeflate"
+				"type": "deflate"
 			}
 		}
 	}
