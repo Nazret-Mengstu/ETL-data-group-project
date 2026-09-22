@@ -22,13 +22,12 @@
 						"requestMethod": "GET"
 					},
 					"sink": {
-						"type": "ParquetSink",
+						"type": "JsonSink",
 						"storeSettings": {
-							"type": "AzureBlobFSWriteSettings",
-							"copyBehavior": "FlattenHierarchy"
+							"type": "AzureBlobFSWriteSettings"
 						},
 						"formatSettings": {
-							"type": "ParquetWriteSettings"
+							"type": "JsonWriteSettings"
 						}
 					},
 					"enableStaging": false,
@@ -140,10 +139,9 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "DS_OCM_Parquet",
+						"referenceName": "DS_OCM_POI_Raw",
 						"type": "DatasetReference",
 						"parameters": {
-							"table": "stations",
 							"countryCode": "SE",
 							"loadDate": "1970-01-01"
 						}
