@@ -1,0 +1,28 @@
+{
+	"name": "DS_OCM_POI_REST",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_OpenChargeMap",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"countryCode": {
+				"type": "string",
+				"defaultValue": "SE"
+			},
+			"maxResults": {
+				"type": "string",
+				"defaultValue": "100000"
+			}
+		},
+		"annotations": [],
+		"type": "RestResource",
+		"typeProperties": {
+			"relativeUrl": {
+				"value": "@concat('poi?client=ocm-data-export&compact=true&verbose=false&excludecomputed=true&sortby=id_asc&countrycode=', dataset().countryCode, '&maxresults=', dataset().maxResults)",
+				"type": "Expression"
+			}
+		},
+		"schema": []
+	}
+}
