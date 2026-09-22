@@ -1,0 +1,162 @@
+{
+	"name": "PL_OCM_Ingest_Country",
+	"properties": {
+		"description": "Lands Open Charge Map POIs and reference data for one country in ADLS as raw JSONL/JSON for downstream Databricks medallion processing. ADF ingests only; it does not transform.",
+		"activities": [
+			{
+				"name": "Set_LoadDate",
+				"description": "Stamps one load date for the whole run so every sink lands in the same partition, even if the run straddles midnight UTC.",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "loadDate",
+					"value": {
+						"value": "@formatDateTime(utcNow(), 'yyyy-MM-dd')",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "Copy_API_To_Raw",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "Set_LoadDate",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:00:00",
+					"retry": 3,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "RestSource",
+						"additionalColumns": [
+							{
+								"name": "_ingest_load_date",
+								"value": {
+									"value": "@variables('loadDate')",
+									"type": "Expression"
+								}
+							},
+							{
+								"name": "_ingest_country",
+								"value": {
+									"value": "@pipeline().parameters.countryCode",
+									"type": "Expression"
+								}
+							},
+							{
+								"name": "_ingest_run_id",
+								"value": {
+									"value": "@pipeline().RunId",
+									"type": "Expression"
+								}
+							}
+						],
+						"httpRequestTimeout": "00:05:00",
+						"requestInterval": "00.00:00:00.100",
+						"requestMethod": "GET"
+					},
+					"sink": {
+						"type": "JsonSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "JsonWriteSettings",
+							"filePattern": "setOfObjects"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "DS_OCM_POI_REST",
+						"type": "DatasetReference",
+						"parameters": {
+							"countryCode": "@pipeline().parameters.countryCode",
+							"maxResults": "@pipeline().parameters.maxResults"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DS_OCM_POI_Raw",
+						"type": "DatasetReference",
+						"parameters": {
+							"countryCode": "@pipeline().parameters.countryCode",
+							"loadDate": "@variables('loadDate')"
+						}
+					}
+				]
+			},
+			{
+				"name": "Copy_RefData_To_Raw",
+				"description": "Lands referencedata.json verbatim. Silver joins against it to resolve OperatorID, ConnectionTypeID, StatusTypeID and the rest.",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "Set_LoadDate",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.00:30:00",
+					"retry": 3,
+					"retryIntervalInSeconds": 30
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"sink": {
+						"type": "BinarySink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						}
+					},
+					"enableStaging": false
+				},
+				"outputs": [
+					{
+						"referenceName": "DS_OCM_RefData_Raw",
+						"type": "DatasetReference",
+						"parameters": {
+							"loadDate": "@variables('loadDate')"
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"countryCode": {
+				"type": "string",
+				"defaultValue": "SE"
+			},
+			"maxResults": {
+				"type": "string",
+				"defaultValue": "100000"
+			}
+		},
+		"variables": {
+			"loadDate": {
+				"type": "String",
+				"defaultValue": "1970-01-01"
+			}
+		},
+		"annotations": []
+	}
+}
