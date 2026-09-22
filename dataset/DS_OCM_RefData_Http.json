@@ -1,0 +1,18 @@
+{
+	"name": "DS_OCM_RefData_Http",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_OpenChargeMap2",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation",
+				"relativeUrl": "referencedata?client=ocm-data-export"
+			}
+		}
+	},
+	"_comment": "Reference data is a single JSON object, not an array of rows. Copy it as Binary so ADF streams the bytes verbatim instead of trying to tabularise it."
+}
