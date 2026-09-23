@@ -67,7 +67,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"relativeUrl": {
-								"value": "@concat('datadump.php?apikey=', activity('Get_nobil_key_web').output, '&countrycode=SWE&format=json&file=false')",
+								"value": "@concat('datadump.php?apikey=', activity('Get_nobil_key_web').output.value, '&countrycode=SWE&format=json&file=false')",
 								"type": "Expression"
 							}
 						}
