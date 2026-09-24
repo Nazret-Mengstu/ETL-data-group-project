@@ -1,6 +1,74 @@
 {
 	"name": "delivery_pipeline",
 	"properties": {
+		"activities": [
+			{
+				"name": "stations bronze to silver",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_ingest_nobil",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "el-produktion and -consumption bronze to silver",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "Elproduktion_consumption",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "job datawarehoue refresh",
+				"description": "vehicle data from bronze to silver,\ncreates star schema,\nupdates power bi data",
+				"type": "DatabricksJob",
+				"dependsOn": [
+					{
+						"activity": "stations bronze to silver",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "el-produktion and -consumption bronze to silver",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"jobId": "1092702550061168"
+				},
+				"linkedServiceName": {
+					"referenceName": "Databricks1_group3",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
 		"annotations": []
 	}
 }
