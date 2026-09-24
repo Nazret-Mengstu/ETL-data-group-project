@@ -58,7 +58,7 @@
 				"type": "Copy",
 				"dependsOn": [
 					{
-						"activity": "Bronze Elprod Notebook",
+						"activity": "Silver Elprod Notebook",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -158,6 +158,60 @@
 				"userProperties": [],
 				"typeProperties": {
 					"notebookPath": "/Users/nazret.mengstu@skillio365.onmicrosoft.com/ETL-data-group-project/Databricks/Bronze/elconsum_bronze"
+				},
+				"linkedServiceName": {
+					"referenceName": "Databricks1_group3",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "Silver Elconsum Notebook",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "Bronze Elconsum Notebook",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/nazret.mengstu@skillio365.onmicrosoft.com/ETL-data-group-project/Databricks/Silver/elconsum_silver"
+				},
+				"linkedServiceName": {
+					"referenceName": "Databricks1_group3",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "Silver Elprod Notebook",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "Bronze Elprod Notebook",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/nazret.mengstu@skillio365.onmicrosoft.com/ETL-data-group-project/Databricks/Silver/elprod_silver"
 				},
 				"linkedServiceName": {
 					"referenceName": "Databricks1_group3",
