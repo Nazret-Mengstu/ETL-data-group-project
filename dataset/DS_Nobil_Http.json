@@ -1,0 +1,25 @@
+{
+	"name": "DS_Nobil_Http",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Nobil",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"relativeUrl": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation",
+				"relativeUrl": {
+					"value": "@dataset().relativeUrl",
+					"type": "Expression"
+				}
+			}
+		}
+	}
+}
