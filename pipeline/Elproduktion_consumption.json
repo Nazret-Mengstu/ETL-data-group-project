@@ -133,7 +133,7 @@
 					"notebookPath": "/Users/nazret.mengstu@skillio365.onmicrosoft.com/ETL-data-group-project/Databricks/Bronze/elprod_bronze"
 				},
 				"linkedServiceName": {
-					"referenceName": "Group3_datatrio_dbx",
+					"referenceName": "Databricks1_group3",
 					"type": "LinkedServiceReference"
 				}
 			},
@@ -160,7 +160,7 @@
 					"notebookPath": "/Users/nazret.mengstu@skillio365.onmicrosoft.com/ETL-data-group-project/Databricks/Bronze/elconsum_bronze"
 				},
 				"linkedServiceName": {
-					"referenceName": "Group3_datatrio_dbx",
+					"referenceName": "Databricks1_group3",
 					"type": "LinkedServiceReference"
 				}
 			}
