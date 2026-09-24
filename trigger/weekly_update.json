@@ -3,7 +3,7 @@
 	"properties": {
 		"description": "not that it is needed for historical data",
 		"annotations": [],
-		"runtimeState": "Stopped",
+		"runtimeState": "Started",
 		"pipelines": [
 			{
 				"pipelineReference": {
@@ -16,7 +16,7 @@
 		"typeProperties": {
 			"recurrence": {
 				"frequency": "Day",
-				"interval": 7,
+				"interval": 1,
 				"startTime": "2026-09-24T16:13:00",
 				"timeZone": "W. Europe Standard Time",
 				"schedule": {
