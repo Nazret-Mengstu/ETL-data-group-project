@@ -7,17 +7,33 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "adf-group3-etl-project"
 		},
-		"Databricks1_group3_accessToken": {
-			"type": "secureString",
-			"metadata": "Secure string for 'accessToken' of 'Databricks1_group3'"
-		},
 		"ADLS_group3_accountKey": {
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'ADLS_group3'"
 		},
+		"Databricks1_group3_accessToken": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accessToken' of 'Databricks1_group3'"
+		},
+		"Group3_datatrio_dbx_accessToken": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accessToken' of 'Group3_datatrio_dbx'"
+		},
 		"ADLS_group3_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://stgroup3etlproject.dfs.core.windows.net/"
+		},
+		"LS_Nobil_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://nobil.no/api/server/"
+		},
+		"scb_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://www.statistikdatabasen.scb.se"
+		},
+		"scb2_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://statistikdatabasen.scb.se/api/v2/"
 		},
 		"containerUri": {
 			"type": "string",
@@ -46,14 +62,26 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
-					"Databricks1_group3_accessToken": {
-						"value": "[parameters('Databricks1_group3_accessToken')]"
-					},
 					"ADLS_group3_accountKey": {
 						"value": "[parameters('ADLS_group3_accountKey')]"
 					},
+					"Databricks1_group3_accessToken": {
+						"value": "[parameters('Databricks1_group3_accessToken')]"
+					},
+					"Group3_datatrio_dbx_accessToken": {
+						"value": "[parameters('Group3_datatrio_dbx_accessToken')]"
+					},
 					"ADLS_group3_properties_typeProperties_url": {
 						"value": "[parameters('ADLS_group3_properties_typeProperties_url')]"
+					},
+					"LS_Nobil_properties_typeProperties_url": {
+						"value": "[parameters('LS_Nobil_properties_typeProperties_url')]"
+					},
+					"scb_properties_typeProperties_url": {
+						"value": "[parameters('scb_properties_typeProperties_url')]"
+					},
+					"scb2_properties_typeProperties_url": {
+						"value": "[parameters('scb2_properties_typeProperties_url')]"
 					}
 				}
 			},

@@ -5,14 +5,26 @@
 		"factoryName": {
 			"value": "adf-group3-etl-project"
 		},
+		"ADLS_group3_accountKey": {
+			"value": ""
+		},
 		"Databricks1_group3_accessToken": {
 			"value": ""
 		},
-		"ADLS_group3_accountKey": {
+		"Group3_datatrio_dbx_accessToken": {
 			"value": ""
 		},
 		"ADLS_group3_properties_typeProperties_url": {
 			"value": "https://stgroup3etlproject.dfs.core.windows.net/"
+		},
+		"LS_Nobil_properties_typeProperties_url": {
+			"value": "https://nobil.no/api/server/"
+		},
+		"scb_properties_typeProperties_url": {
+			"value": "https://www.statistikdatabasen.scb.se"
+		},
+		"scb2_properties_typeProperties_url": {
+			"value": "https://statistikdatabasen.scb.se/api/v2/"
 		}
 	}
 }
